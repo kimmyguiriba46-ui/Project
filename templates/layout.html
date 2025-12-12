@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+
+</script>
+
+<body>
+    <div class="navbar">
+    <div class="logo">momcare_logo_colored.png</div>
+    <h1 class="section-title">Mood & Wellness</h1>
+
+
+    <!-- Hamburger Button -->
+    <div class="menu-container">
+        <div class="menu-icon" id="menuBtn">☰</div>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu" id="dropdownMenu">
+    <a href="/dashboard" class="dropdown-item">🏠 Dashboard</a>
+    <a href="/profile" class="dropdown-item">👤 Profile</a>
+    <a href="/settings" class="dropdown-item">⚙️ Settings</a>
+    <a href="/notifications" class="dropdown-item">🔔 Notifications</a>
+    <a href="/logout" class="dropdown-item logout">🚪 Logout</a>
+</div>
+
+        </div>
+    </div>
+</div>
+
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("settingsMenu").classList.toggle("open");
+}
+    document.getElementById("menuBtn").addEventListener("click", function () {
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+});
+
+// Close menu when clicking outside
+document.addEventListener("click", function(event) {
+    const menu = document.getElementById("dropdownMenu");
+    const btn = document.getElementById("menuBtn");
+
+    if (!btn.contains(event.target) && !menu.contains(event.target)) {
+        menu.style.display = "none";
+    }
+});
+</script>
+
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function formatDate(date) {
+        return date.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric"
+        });
+    }
+
+    function updateWeeklySummary() {
+        const today = new Date();           // Today
+        const lastWeek = new Date(today);   // Copy date
+        lastWeek.setDate(today.getDate() - 7);
+
+        const formattedToday = formatDate(today);
+        const formattedLastWeek = formatDate(lastWeek);
+
+        const el = document.getElementById("weeklyDate");
+
+        if (el) {
+            el.innerHTML = `${formattedLastWeek} – ${formattedToday}`;
+        } else {
+            console.error("weeklyDate element NOT FOUND");
+        }
+    }
+
+    updateWeeklySummary();
+});
+</script>
+
+</html>

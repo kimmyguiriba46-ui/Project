@@ -1,0 +1,241 @@
+{% extends "layout.html" %}
+{% block content %}
+
+
+<div class="title-container">
+
+
+</div>
+
+<p>Today: <span id="dateDisplay"></span></p>
+    <input type="date" id="dateInput">
+<script>
+        const dateDisplay = document.getElementById("dateDisplay");
+        const dateInput = document.getElementById("dateInput");
+
+        // Set default date to today
+        const today = new Date();
+        dateInput.value = today.toISOString().split('T')[0];
+        updateDateText(today);
+
+        // Show date picker when text is clicked
+        dateDisplay.addEventListener("click", () => {
+            dateInput.showPicker();
+        });
+
+        // Update display when a new date is selected
+        dateInput.addEventListener("change", () => {
+            const selectedDate = new Date(dateInput.value);
+            updateDateText(selectedDate);
+        });
+
+        function updateDateText(date) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            dateDisplay.textContent = date.toLocaleDateString('en-US', options);
+        }
+    </script>
+
+<form action="/submit" method="POST">
+
+
+    <!-- Mood Section -->
+    <div class="card mood-card">
+        <h3>How are you feeling today?</h3>
+
+         <form action="/save_mood" method="POST">
+    <input type="hidden" id="moodInput" name="mood">
+
+    <div class="mood-container">
+
+        <!-- HAPPY -->
+        <div class="mood-item" onclick="selectMood('Happy', this)">
+            <div class="mood-circle happy">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+            </div>
+            <p>Happy</p>
+        </div>
+
+        <!-- NEUTRAL -->
+        <div class="mood-item" onclick="selectMood('Neutral', this)">
+            <div class="mood-circle neutral">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+            </div>
+            <p>Neutral</p>
+        </div>
+
+        <!-- TIRED -->
+        <div class="mood-item" onclick="selectMood('Tired', this)">
+            <div class="mood-circle tired">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+            </div>
+            <p>Tired</p>
+        </div>
+
+        <!-- STRESSED -->
+        <div class="mood-item" onclick="selectMood('Stressed', this)">
+            <div class="mood-circle stressed">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+            </div>
+            <p>Stressed <span style="font-size:12px">(Workload)</span></p>
+        </div>
+
+    </div>
+            </div>
+        </section>
+
+        </div>
+    </div>
+
+    <div class="row">
+
+    <!-- Rest & Sleep -->
+    <div class="wellness-card">
+        <div class="section-header">🌙 Rest & Sleep</div>
+        <div class="section-body">
+            <input type="text" placeholder="Hours (ex: 7.5)">
+        </div>
+    </div>
+
+    <!-- Hydration -->
+    <div class="wellness-card">
+        <div class="section-header">💧 Hydration</div>
+        <div class="section-body">
+            <input type="text" placeholder="Glasses (0–8)" >
+        </div>
+    </div>
+
+     <!-- Physical Activity -->
+    <div class="wellness-card">
+        <div class="section-header">🏃‍♀️ Physical Activity</div>
+        <div class="section-body">
+            <input type="text" placeholder="Ex: Stretching">
+        </div>
+    </div>
+
+    </div>
+
+</div>
+    </div>
+
+    <!-- Stress -->
+    <div class="card">
+        <h4>Emotional & Mental Wellness</h4>
+        <label>Stress Level</label>
+        <input type="range" min="0" max="10" value="2" class="slider">
+          <div class="slider-labels">
+
+<div class="stress-labels">
+    <span class="low">Low</span>
+    <span class="high">High</span>
+</div>
+
+    </div>
+          <p class="energy-note">You’ve been gaining more energy this week 💛</p>
+        </section>
+
+<!-- Weekly Summary Chart -->
+        <section class="weekly card">
+            <h3>Weekly Summary</h3>
+<p id="weeklyDate" style="font-weight: 500; margin-bottom: 20px;"></p>
+
+
+            <!-- Placeholder bar chart -->
+            <div class="chart-wrapper">
+
+    <!-- BAR CHART -->
+    <canvas id="weeklyChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('weeklyChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        datasets: [{
+            label: 'Weekly Summary',
+            data: [35, 25, 15, 30, 10, 28, 20],   // <-- Your values
+            backgroundColor: [
+                '#2f6b32',
+                '#9bcf6b',
+                '#f7df72',
+                '#f7962d',
+                '#b8d9ea',
+                '#285f30',
+                '#6e8f40'
+            ],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                min: 0,
+                max: 40,
+                ticks: {
+                    stepSize: 5,   // <--- Labels at 5,10,15...
+                    callback: (value) => value
+                },
+                grid: {
+                    color: '#e0e0e0',  // <--- Grid lines behind bars
+                    lineWidth: 1
+                }
+            },
+            x: {
+                grid: { display: false }
+            }
+        },
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+
+    </div>
+
+</div>
+
+
+
+            <p class="freq">Your most frequent mood this week was <strong>*Neutral*</strong>.</p>
+
+            <p><strong>Wellness Tip for Today:</strong></p>
+<p id="wellnessTip" style="font-style: italic;"></p>
+
+            <blockquote class="tip">“Take a deep breath and stretch for a few minutes.”</blockquote>
+
+</div>
+        <p id="weekRange" style="font-size: 18px; font-weight: 500; margin-left:20px;"></p>
+
+<script>
+    const dateInput = document.getElementById("dateInput"); // From previous code
+    const weekRange = document.getElementById("weekRange");
+
+
+<script>
+const ctx = document.getElementById('weeklyChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [{% for w in weekly_data %}"{{ w['date'] }}",{% endfor %}],
+        datasets: [{
+            label: 'Mood',
+            data: [{% for w in weekly_data %}"{{ w['mood'] }}",{% endfor %}],
+        }]
+    }
+});
+</script>
+
+{% endblock %}

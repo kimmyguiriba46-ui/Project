@@ -1,0 +1,828 @@
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: #cdebf3;
+    color: #333;
+
+}
+
+/* --- HEADER --- */
+.header {
+    background: #0f4a1c;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background: #235016;
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+}
+
+/* Page title */
+.page-title {
+    font-size: 30px;
+    color: #2d4f1f;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+
+}
+
+.mood-card h3 {
+    text-align: center;
+}
+
+.mood-options {
+    display: flex;
+    justify-content: space-around;
+    font-size: 30px;
+}
+
+.mood-item {
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Face circle */
+.mood-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 4px solid;
+    position: relative;
+    transition: 0.25s ease;
+}
+
+/* Hover and click animation */
+.mood-item:hover .mood-circle {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+.selected .mood-circle {
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* Eye style */
+.eye {
+    width: 10px;
+    height: 10px;
+    background: #48c34a;
+    border-radius: 50%;
+    position: absolute;
+    top: 30px;
+}
+.eye.left { left: 25px; }
+.eye.right { right: 25px; }
+
+/* Eye Colors Per Emotion */
+.happy .eye { background: #4CAF50; }     /* green */
+.neutral .eye { background: #03A9F4; }   /* blue */
+.tired .eye { background: #E57373; }     /* red */
+.stressed .eye { background: #000000; }  /* black */
+
+/* Mouth styling depending on emotion */
+/* 😊 Happy Mouth */
+.happy .mouth {
+    width: 45px;
+    height: 25px;
+    border-bottom: 4px solid #4CAF50;  /* green */
+    border-radius: 0 0 50px 50px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 😐 Neutral Mouth */
+.neutral .mouth {
+     width: 40px;
+     height: 4px;
+     background: #03A9F4;  /* blue */
+     position: absolute;
+     bottom: 30px;
+     left: 50%;
+     transform: translateX(-50%);
+}
+
+/* 😫 Tired Mouth (curve down) */
+.tired .mouth {
+      width: 45px;
+      height: 10px;
+      border-top: 4px solid #E57373;  /* red */
+      border-radius: 50px 50px 0 0;
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+}
+
+/* 😖 Stressed mouth (zigzag) */
+.stressed .mouth {
+      width: 45px;
+      height: 10px;
+      border-bottom: 4px solid #000000; /* black */
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) skewX(-20deg);
+}
+
+/* Circle border colors */
+.happy { border-color: #4CAF50; }
+.neutral { border-color: #03A9F4; }
+.tired { border-color: #E57373; }
+.stressed { border-color: #000000; }
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.small {
+    width: 32%;
+}
+
+.submit-btn {
+    background: #2f6d25;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Hamburger container */
+.menu-container {
+    position: relative;
+}
+
+/* Hamburger icon */
+.menu-icon {
+    font-size: 32px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Dropdown menu */
+.menu-dropdown {
+    position: absolute;
+    top: 60px;        /* adjust to match your navbar */
+    right: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+    display: flex;
+    flex-direction: column;   /* <-- makes items vertical */
+    gap: 12px;                /* space between items */
+    z-index: 9999;            /* makes sure it appears on top */
+}
+
+.menu-item {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text h2 {
+    margin: 0;
+}
+.logo-text small {
+    font-size: 10px;
+}
+
+.menu-icon span {
+    display: block;
+    width: 28px;
+    height: 4px;
+    background: #ffc940;
+    margin: 4px 0;
+    border-radius: 2px;
+}
+
+/* --- MAIN --- */
+main {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.page-title {
+    margin-top: 5px;
+    font-size: 28px;
+}
+
+.date {
+    margin-top: -10px;
+    color: #444;
+}
+
+/* --- CARDS --- */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+/* --- MOOD SECTION --- */
+.mood-options {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.mood-item {
+    text-align: center;
+}
+
+.mood-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid;
+    margin: auto;
+    margin-bottom: 8px;
+}
+
+.happy { border-color: #48c34a; }
+.neutral { border-color: #3fb7d3; }
+.tired { border-color: #e56c6c; }
+.stressed { border-color: #000; }
+
+.note {
+    font-size: 10px;
+}
+
+/* --- INFO CARDS --- */
+.info-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.info-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.info-card h4 {
+    background: #4c8f2a;
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* --- EMOTIONAL --- */
+.slider {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.energy-note {
+    color: #777;
+}
+
+/* --- WEEKLY SUMMARY --- */
+.weekly h3 {
+    text-align: center;
+}
+
+.chart {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 200px;
+    margin: 20px 0;
+}
+
+.bar {
+    width: 100px;
+    border-radius: 5px;
+}
+
+.sun { background: #2f682f; }
+.mon { background: #9ac35c; }
+.tue { background: #ffe36e; }
+.wed { background: #ff9c28; }
+.thu { background: #b4d9ea; }
+.fri { background: #2f682f; }
+.sat { background: #6c8f45; }
+
+.freq {
+    text-align: center;
+    font-size: 14px;
+}
+
+.tip-title {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.tip {
+    font-style: italic;
+    color: #555;
+    margin-left: 10px;
+}
+
+.stress-container {
+  width: 100%;
+  max-width: 800px;   /* optional */
+}
+
+.slider {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  margin-top: 4px;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.label-low {
+    text-align: left;
+}
+
+.label-high {
+    text-align: right;
+}
+
+/* Container to align horizontally */
+        .mood-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;     /* spacing between icons */
+        }
+
+        .mood-item {
+            text-align: center;
+        }
+
+        .mood-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 4px solid;
+        }
+
+        /* Colors */
+        .happy { border-color: #4CAF50; }
+        .neutral { border-color: #03A9F4; }
+        .tired { border-color: #E57373; }
+        .stressed { border-color: #000000; }
+
+/* CARD CONTAINER */
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    padding: 0;
+    width: 30%;
+}
+
+/* HEADER STYLE — MATCHING DASHBOARD HEADER */
+.card-header {
+    background-color: #4db6ac;      /* SAME COLOR AS MAIN DASHBOARD */
+    color: white;
+    padding: 14px 20px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0;
+}
+
+/* BODY AREA */
+.card-body {
+    padding: 20px;
+}
+
+background-color: #4db6ac;
+color: white;
+font-weight: 600;
+padding: 12px 20px;
+border-radius: 10px 10px 0 0;
+
+/* FLEX ROW FOR CARDS */
+.dashboard-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;       /* Space between cards */
+    margin-top: 20px;
+}
+
+/* CARD STYLE */
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    width: 32%;      /* Three cards per row */
+    padding: 0;
+}
+
+/* HEADER STYLE */
+.card-header {
+    background-color: #4db6ac;   /* same dashboard header color */
+    color: white;
+    padding: 14px 20px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0;
+}
+
+/* BODY */
+.card-body {
+    padding: 20px;
+}
+
+      #dateDisplay {
+            cursor: pointer;
+            color: #1a4f1a;
+            font-weight: bold;
+        }
+        #dateDisplay:hover {
+            text-decoration: underline;
+        }
+        #dateInput {
+            display: none;
+        }
+
+ function updateWeekRange(date) {
+        // Clone date
+        let current = new Date(date);
+
+        // Set week to start on Sunday
+        let first = new Date(current);
+        first.setDate(current.getDate() - current.getDay());
+
+        // End of week Saturday
+        let last = new Date(first);
+        last.setDate(first.getDate() + 6);
+
+        weekRange.textContent = `${formatDate(first)} – ${formatDate(last)}`;
+    }
+
+    function formatDate(date) {
+        return date.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+
+    // Initial call on page load
+    const today = new Date();
+    updateWeekRange(today);
+
+    // Update when user selects new date
+    dateInput.addEventListener("change", () => {
+        updateWeekRange(new Date(dateInput.value));
+    });
+
+    #stressSlider {
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+.stress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #333;
+    width: 100%;
+    margin-top: 2px;
+}
+
+.stress-labels .low {
+    text-align: left;
+}
+
+.stress-labels .high {
+    text-align: right;
+}
+
+.title-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.section-title {
+    margin: 0;
+    padding-left: 20px;
+    text-align: left;   /* Align with the nav title */
+}
+/* Exact shade from your main header */
+:root {
+    --main-green: #395E2B;
+}
+
+/* Card container */
+.wellness-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 0; /* Header sits flush on top */
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+    margin: 20px;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Header (title bar) */
+.section-header {
+    background-color: var(--main-green);
+    color: white;
+    padding: 12px 18px;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Body area */
+.section-body {
+    padding: 18px;
+}
+
+/* Inputs inside cards */
+.wellness-card input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Add hover effect to cards (subtle) */
+.wellness-card:hover {
+    box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.22);
+    transition: 0.25s ease;
+}
+/* Container that holds the 3 cards */
+.wellness-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 20px;
+}
+
+/* Card width (3 equal columns) */
+.wellness-card {
+    flex: 1; /* All cards equal size */
+    max-width: 33%;
+}
+
+/* Make responsive for mobile (stack horizontally) */
+@media (max-width: 900px) {
+    .wellness-row {
+        flex-direction: column; /* horizontally */
+    }
+
+    .wellness-card {
+        max-width: 100%;
+    }
+}
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 45px;        /* adjust size as needed */
+    width: auto;
+    object-fit: contain;
+}
+body, button, a, div, li {
+    font-family: 'Poppins', sans-serif;
+}
+/* Dropdown container */
+.dropdown-menu {
+    position: absolute;
+    right: 20px;
+    top: 70px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    padding: 10px 0;
+    width: 180px;
+    display: none;
+    z-index: 1000;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Each menu item */
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s ease;
+    gap: 10px;
+}
+
+/* Hover effect */
+.dropdown-item:hover {
+    background: #f4f4f4;
+}
+
+/* Highlight logout */
+.dropdown-item.logout {
+    color: #b30000;
+}
+.dropdown-menu {
+    position: absolute;
+    right: 20px;
+    top: 110px; /* Adjust this number for perfect vertical alignment */
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    padding: 10px 0;
+    width: 180px;
+    display: none;
+    z-index: 1000;
+    font-family: 'Poppins', sans-serif;
+}
+.header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f6a7c4; /* same as dashboard header */
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Hidden by default */
+.settings-menu {
+    position: absolute;
+    right: 10px;
+    top: 60px;
+
+    background: white;
+    border-radius: 10px;
+    width: 180px;
+    padding: 10px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+    display: flex;
+    flex-direction: column;
+
+    /* animation setup */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.35s ease;
+}
+
+.settings-menu a {
+    padding: 12px 18px;
+    color: #444;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.settings-menu a:hover {
+    background: #fde1eb;
+}
+
+/* when active */
+.settings-menu.open {
+    max-height: 300px; /* enough space for all links */
+    opacity: 1;
+}
+function setWellnessTip(todayMood) {
+    const tipElement = document.getElementById("wellnessTip");
+
+    if (!wellnessTips[todayMood]) {
+        tipElement.textContent = "Listen to your body today 💛";
+        return;
+    }
+
+    const tips = wellnessTips[todayMood];
+    const randomTip = tips[Math.floor(Math.random() * tips.length)];
+    tipElement.textContent = randomTip;
+}
+
+// Example: Fetch mood from storage or database
+const todayMood = localStorage.getItem("todayMood") || "Neutral";
+setWellnessTip(todayMood);
+
+const wellnessTips = {
+    Happy: [
+        "Share your happiness with someone else today 😊",
+        "Keep doing what brings you joy!",
+        "Celebrate a small win today 🎉"
+    ],
+    Neutral: [
+        "Take a short walk to refresh your mind 🚶",
+        "Try something new, even a tiny thing ✨",
+        "Pause and breathe — how are you really feeling? 🌿"
+
+    ],
+    Stressed: [
+        "Take a few minutes to breathe deeply 🧘",
+        "Try a quick stretch break to loosen tension 💪",
+        "Step away from screens for a bit 🌱"
+    ],
+
+    Tired: [
+        "Prioritize rest — even a short nap helps 😴",
+        "Drink water and take a break 💧",
+        "Be kind to your body, it’s working hard ❤️"
+    ]
+};
+/* Container that holds the 3 cards */
+.wellness-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    align-items: stretch; /* ensures equal height */
+}
+
+/* Each card */
+.wellness-card {
+    flex: 1;               /* equal width */
+    display: flex;         /* allow stretching */
+    flex-direction: column;
+    height: 100%;
+}
+
+.wellness-card-content {
+    flex-grow: 1;
+}
+
+/* Input styling */
+.wellness-card input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Hover effect */
+.wellness-card:hover {
+    box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.22);
+    transition: 0.25s ease;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 900px) {
+    .wellness-row
+        flex-direction: column;
+    }
+
+    .wellness-card {
+        width: 100%;
+    }
+}
